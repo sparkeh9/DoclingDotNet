@@ -42,9 +42,11 @@ public sealed class SegmentedPdfPageDto
     public List<PdfShapeDto> Shapes { get; set; } = [];
 
     [JsonPropertyName("predictions")]
-    public DoclingPagePredictions Predictions { get; set; } = new();
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DoclingPagePredictions? Predictions { get; set; }
 
     [JsonPropertyName("assembled")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public AssembledUnit? Assembled { get; set; }
 
     [JsonExtensionData]

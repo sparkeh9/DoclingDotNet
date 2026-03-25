@@ -38,7 +38,9 @@ public sealed class SegmentedPdfPageDtoContractTests
             var dto = DoclingJson.DeserializeSegmentedPage(sourceJson);
             var roundTripJson = DoclingJson.SerializeSegmentedPage(dto);
             var roundTripKeys = GetTopLevelKeys(roundTripJson);
-            Assert.Equal(sourceKeys, roundTripKeys);
+            var extraKeys = roundTripKeys.Except(sourceKeys).ToList();
+            var missingKeys = sourceKeys.Except(roundTripKeys).ToList();
+            Assert.True(extraKeys.Count == 0 && missingKeys.Count == 0, $"Extra: {string.Join(",", extraKeys)} Missing: {string.Join(",", missingKeys)}");
         }
     }
 

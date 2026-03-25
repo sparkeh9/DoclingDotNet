@@ -81,7 +81,7 @@ public sealed partial class PageAssembleModel
 
     public void ParsePage(SegmentedPdfPageDto page, int pageNo)
     {
-        if (page.Predictions.Layout?.Clusters == null) return;
+        if (page.Predictions?.Layout?.Clusters == null) return;
 
         var elements = new List<BasePageElement>();
         var headers = new List<BasePageElement>();

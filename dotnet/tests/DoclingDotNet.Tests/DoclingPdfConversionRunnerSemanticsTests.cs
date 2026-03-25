@@ -871,11 +871,12 @@ public sealed class DoclingPdfConversionRunnerSemanticsTests
             Timeout = TimeSpan.FromSeconds(2)
         });
 
-        Assert.Equal(PipelineRunStatus.Succeeded, result.Pipeline.Status);
+        var diagText = string.Join("; ", result.Diagnostics.Select(d => $"{d.StageName}: {d.Message} (Recoverable: {d.Recoverable})"));
+        Assert.True(result.Pipeline.Status == PipelineRunStatus.Succeeded, $"Pipeline failed. FailureStage: {result.Pipeline.FailureStage}, Diags: {diagText}");
         Assert.True(result.LayoutInferenceApplied);
         Assert.True(result.LayoutPostprocessingApplied);
 
-        var cluster = Assert.Single(Assert.Single(result.Pages).Predictions.Layout!.Clusters);
+        var cluster = Assert.Single(Assert.Single(result.Pages).Predictions!.Layout!.Clusters);
         var assignedCell = Assert.Single(cluster.Cells);
         Assert.Equal("Alpha Line", assignedCell.Text);
         Assert.Single(result.Pages[0].TextlineCells);

@@ -748,6 +748,7 @@ public sealed class DoclingPdfConversionRunner
                             var postprocessor = new LayoutPostprocessor(page.Dimension, cells, clusters, options);
                             var (finalClusters, _) = postprocessor.Postprocess();
 
+                            if (page.Predictions == null) page.Predictions = new DoclingPagePredictions();
                             page.Predictions.Layout = new LayoutPrediction
                             {
                                 Clusters = finalClusters.ToList()

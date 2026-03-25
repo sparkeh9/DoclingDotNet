@@ -23,6 +23,17 @@ Workspace: `D:\code\sparkeh9\doclingdotnet`
 
 ## Iteration Log
 
+### 2026-03-25 12:30 - Early Support for Layout Processing (PR 9)
+- Changed:
+  - Integrated `PageAssembleModel` and `LayoutPostprocessor` to parse layout clusters into tables, figures, lists, and text paragraphs.
+  - Added custom geometry heuristics (`AbsorbTableContinuationRows`, `SplitMultiRowListItemClusters`, `CellRowGrouper`), which act as temporary pragmatic shims bypassing the python `TableStructureModel`.
+  - Added new `Assembled` and `Predictions` elements to DTO with robust `[JsonIgnore]` serialization rules to maintain L0 contract parity.
+  - Export Markdown logic enhanced via `TextExporter.cs`.
+  - Added `dotnet test` gate to CI workflows to prevent unit test regressions.
+- Validation:
+  - Local `dotnet test` -> pass (65 tests), parity JSON pipeline checks pass (L0 remains chemically identical).
+- Next: Spike a L1 (Layout Cluster) 'Outcome Parity' Harness or continue non-text features.
+
 ### 2026-02-22 14:00 - Audio Transcription (ASR)
 - Changed:
   - Added native ASR via `Whisper.net`.

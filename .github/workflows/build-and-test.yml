@@ -85,6 +85,10 @@ jobs:
           name: doclingdotnet-nupkg-${{ matrix.os }}
           path: .artifacts/nupkg
 
+      - name: Run unit tests
+        run: dotnet test dotnet/DoclingDotNet.slnx --configuration Release --no-build
+
+
       - name: Install Test Dependencies on Linux
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libjpeg-dev

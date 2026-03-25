@@ -212,7 +212,7 @@ public sealed class LayoutPostprocessor
                 continue;
             }
 
-            var rows = GroupCellsIntoRows(cluster.Cells);
+            var rows = CellRowGrouper.GroupCellsIntoRows(cluster.Cells);
             if (!ShouldSplitClusterIntoRows(cluster, rows))
             {
                 splitClusters.Add(cluster);
@@ -564,52 +564,7 @@ public sealed class LayoutPostprocessor
         return rows;
     }
 
-    private static List<List<PdfTextCellDto>> GroupCellsIntoRows(List<PdfTextCellDto> cells)
-    {
-        var rows = new List<List<PdfTextCellDto>>();
 
-        foreach (var cell in cells
-            .OrderByDescending(item => item.Rect.ToBoundingBox().T)
-            .ThenBy(item => item.Rect.ToBoundingBox().L))
-        {
-            var box = cell.Rect.ToBoundingBox();
-            var centerY = (box.T + box.B) / 2;
-            var height = Math.Max(1.0, box.Height);
-
-            if (rows.Count == 0)
-            {
-                rows.Add([cell]);
-                continue;
-            }
-
-            var currentRow = rows[^1];
-            var rowCenterY = currentRow.Average(item =>
-            {
-                var rowBox = item.Rect.ToBoundingBox();
-                return (rowBox.T + rowBox.B) / 2;
-            });
-            var rowHeight = Math.Max(
-                1.0,
-                currentRow.Average(item => Math.Max(1.0, item.Rect.ToBoundingBox().Height)));
-            var tolerance = Math.Max(6.0, Math.Max(height, rowHeight) * 0.6);
-
-            if (Math.Abs(centerY - rowCenterY) <= tolerance)
-            {
-                currentRow.Add(cell);
-            }
-            else
-            {
-                rows.Add([cell]);
-            }
-        }
-
-        foreach (var row in rows)
-        {
-            row.Sort((left, right) => left.Rect.ToBoundingBox().L.CompareTo(right.Rect.ToBoundingBox().L));
-        }
-
-        return rows;
-    }
 
     private static List<double> GetColumnCenters(List<PdfTextCellDto> cells)
     {
